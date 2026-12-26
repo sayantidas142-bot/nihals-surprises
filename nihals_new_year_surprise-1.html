@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17070d">
+<title>A Little Universe for Nihal</title>
+<style>
+:root{--bg:#090609;--wine:#4b1025;--wine2:#741b39;--rose:#e7a9b9;--gold:#d8b77b;--cream:#f8edf0;--muted:#c9b2ba}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#35101e 0%,#13080e 42%,#080609 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#f8d9e2 1px,transparent 1px);background-size:47px 47px;mask-image:linear-gradient(to bottom,black,transparent 85%);z-index:0}
+button{font:inherit}.wrap{width:min(920px,92%);margin:auto;position:relative;z-index:1}.screen{min-height:100svh;display:grid;place-items:center;text-align:center;padding:48px 0}.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--gold)}h1,h2,h3,p{font-weight:400}h1{font-size:clamp(46px,10vw,92px);line-height:.98;margin:22px 0;color:#fff0f3;text-shadow:0 0 34px #a83a5d55}h2{font-size:clamp(32px,7vw,54px);margin:12px 0 18px}p{font-size:17px;line-height:1.8;color:var(--muted);max-width:650px;margin:12px auto}.script{font-style:italic;color:var(--rose)}.btn{border:1px solid #c47a91;background:linear-gradient(135deg,#671b36,#35101f);color:#fff4f6;padding:14px 24px;border-radius:999px;cursor:pointer;letter-spacing:.04em;box-shadow:0 8px 35px #0008;transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px #9c345655}.btn.secondary{background:#160b11;border-color:#704052}.hidden{display:none!important}.seal{width:94px;height:94px;border:1px solid #b96d85;border-radius:50%;display:grid;place-items:center;margin:30px auto;color:var(--rose);font-size:34px;box-shadow:0 0 45px #8c29434a}.section{padding:85px 0;text-align:center;border-top:1px solid #ffffff12}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:30px}.card{background:linear-gradient(145deg,#28101bdf,#10090ee8);border:1px solid #75405277;border-radius:20px;padding:25px;text-align:left;box-shadow:0 14px 40px #0004}.card h3{font-size:23px;color:#f5dce4;margin:8px 0}.card p{font-size:15px;margin:8px 0}.icon{font-size:25px;color:var(--gold)}.photo{min-height:190px;border:1px dashed #a15a72;border-radius:16px;background:linear-gradient(145deg,#3a1223,#140a10);display:grid;place-items:center;padding:18px;color:#e8bdca;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}.photo input{max-width:100%;font:12px Arial}.letter{max-width:690px;margin:25px auto;padding:30px;border:1px solid #98607888;border-radius:20px;background:#1b0c14cc;text-align:left;line-height:1.9;color:#f4dfe6}.letter p{font-size:17px;color:#e5cbd4}.letter strong{color:#f3b7c8}.note{font-size:12px;color:#aa929c;font-family:Arial,sans-serif}.footer{padding:35px 0 60px;text-align:center;color:#9d7d89;font:12px Arial,sans-serif}.spark{position:fixed;pointer-events:none;z-index:2;animation:float 7s linear infinite;opacity:.65}@keyframes float{from{transform:translateY(105vh) rotate(0deg);opacity:0}15%{opacity:.7}to{transform:translateY(-15vh) rotate(240deg);opacity:0}}.topline{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}.tiny{font:12px Arial,sans-serif;color:#b99ba5}
+.modal{position:fixed;inset:0;background:#050306eF;z-index:5;display:grid;place-items:center;padding:20px}.modalbox{width:min(520px,100%);padding:32px;border:1px solid #98546c;border-radius:22px;background:linear-gradient(145deg,#35101f,#11090e);text-align:center}.modalbox p{font-size:16px}
+@media(max-width:560px){.screen{min-height:92svh}.section{padding:65px 0}.letter{padding:22px}.btn{padding:13px 19px}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<main class="wrap">
+<section class="screen" id="home">
+ <div>
+  <div class="eyebrow">A little something, made just for you</div>
+  <div class="seal">✦</div>
+  <h1>Hey, Nihal.</h1>
+  <p class="script">Baby sona, this little corner of the internet belongs to you.</p>
+  <p>Some surprises are better when you take your time opening them.</p>
+  <button class="btn" onclick="enter()">Open your surprise&nbsp; ✧</button>
+  <div class="topline"><span class="tiny">✦ made with care</span><span class="tiny">·</span><span class="tiny">just for you</span></div>
+ </div>
+</section>
+<div id="gift" class="hidden">
+<section class="section">
+ <div class="eyebrow">Welcome to your little universe</div>
+ <h2>For you, <span class="script">Nihal</span></h2>
+ <p>Even from far away, a little thought can travel a long way. So I made you a place full of smiles, memories and tiny surprises.</p>
+ <button class="btn secondary" onclick="document.querySelector('#memories').scrollIntoView({behavior:'smooth'})">Take a little tour ↓</button>
+</section>
+<section class="section" id="memories">
+ <div class="eyebrow">The moments worth keeping</div><h2>Little memory lane</h2>
+ <p>Add your favourite pictures in the spaces below. Tap each space to choose a photo from your phone.</p>
+ <div class="grid">
+  <label class="photo"><span>📷<br>Our favourite moment<br><input type="file" accept="image/*" onchange="addPhoto(event,this)"></span></label>
+  <label class="photo"><span>📷<br>A day to remember<br><input type="file" accept="image/*" onchange="addPhoto(event,this)"></span></label>
+  <label class="photo"><span>📷<br>A silly little memory<br><input type="file" accept="image/*" onchange="addPhoto(event,this)"></span></label>
+ </div>
+ <p class="note">Photos selected here show on this device while the page is open. To include them permanently in the shared website, replace the photo placeholders before publishing.</p>
+</section>
+<section class="section">
+ <div class="eyebrow">A few important reminders</div><h2>Things I hope you know</h2>
+ <div class="grid">
+  <article class="card"><div class="icon">✧</div><h3>You matter</h3><p>Your presence makes ordinary days feel a little more special.</p></article>
+  <article class="card"><div class="icon">☾</div><h3>Keep shining</h3><p>I hope you never forget how much good you bring into the world.</p></article>
+  <article class="card"><div class="icon">♡</div><h3>Distance is distance</h3><p>It may keep us in different places, but it doesn't erase the moments we share.</p></article>
+ </div>
+</section>
+<section class="section">
+ <div class="eyebrow">A tiny collection of surprises</div><h2>Open when...</h2>
+ <p>Pick a little envelope. Each one has a message waiting for you.</p>
+ <div class="grid">
+  <button class="card" onclick="showNote('miss')"><div class="icon">✉</div><h3>When you miss me</h3><p>Open this little note →</p></button>
+  <button class="card" onclick="showNote('sad')"><div class="icon">✉</div><h3>When your day feels heavy</h3><p>Open this little note →</p></button>
+  <button class="card" onclick="showNote('smile')"><div class="icon">✉</div><h3>When you need a smile</h3><p>Open this little note →</p></button>
+  <button class="card" onclick="showNote('random')"><div class="icon">✉</div><h3>Just because</h3><p>One more surprise →</p></button>
+ </div>
+</section>
+<section class="section">
+ <div class="eyebrow">A new chapter begins</div><h2>Hello, 2027. ✨</h2>
+ <p class="script">A fresh year, a thousand little possibilities.</p>
+ <div class="letter">
+  <p>Dear Nihal,</p>
+  <p>Happy New Year, Baby sona! I hope this year brings you peaceful days, exciting opportunities, unexpected happiness and countless reasons to smile.</p>
+  <p>Thank you for being part of my story. I hope we make more memories, laugh at silly things, cheer each other on and make the distance feel a little smaller.</p>
+  <p>Whatever this year brings, I’m wishing you the very best — today and every day.</p>
+  <p class="script">Here's to another chapter. ♡</p>
+  <p>With lots of love,<br><strong>Your favourite person</strong></p>
+ </div>
+</section>
+<section class="section">
+ <div class="eyebrow">One last thing</div><h2>Before you go...</h2>
+ <p>There is one final little message with your name on it.</p>
+ <button class="btn" onclick="showNote('final')">Unlock the last surprise ✦</button>
+</section>
+<footer class="footer">Made with care · A little universe for Nihal · 2027</footer>
+</div>
+</main>
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeNote()">
+ <div class="modalbox"><div class="eyebrow">A note for you</div><div class="seal">♡</div><h2 id="noteTitle">For you</h2><p id="noteText"></p><button class="btn secondary" onclick="closeNote()">Keep this close</button></div>
+</div>
+<div style="position:fixed;right:14px;bottom:14px;z-index:4"><button class="btn secondary" id="musicBtn" onclick="toggleMusic()" style="font:12px Arial,sans-serif;padding:10px 14px">♫ Play soft music</button></div>
+<script>
+function enter(){document.getElementById('gift').classList.remove('hidden');document.getElementById('home').style.display='none';window.scrollTo(0,0);makeStars()}
+const notes={
+miss:['A little reminder','If you are missing me, imagine this page sending you a tiny wave. I hope we get to see each other soon. Until then, here is a reminder that you are thought of. ♡'],
+sad:['A softer moment','Take a breath, give yourself a little patience, and remember that one difficult day does not define everything. You deserve kindness — especially from yourself.'],
+smile:['Here is your smile delivery','Official notice: you are required to smile at least once today. This message is your silly little reminder that someone is cheering for you. ✨'],
+random:['Just because','No big reason, no special occasion. Just wanted to remind you that you are appreciated. Have a lovely day, Baby sona.'],
+final:['The last little secret','If you made it all the way here, I hope this tiny website made you smile. The best part of this gift is simple: I made it thinking of you. Happy New Year, Nihal. ♡']
+};
+function showNote(k){document.getElementById('noteTitle').textContent=notes[k][0];document.getElementById('noteText').textContent=notes[k][1];document.getElementById('modal').classList.remove('hidden')}
+function closeNote(){document.getElementById('modal').classList.add('hidden')}
+function addPhoto(e,label){const f=e.target.files&&e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{label.innerHTML='';const img=document.createElement('img');img.src=reader.result;img.alt='A favourite memory';label.appendChild(img)};reader.readAsDataURL(f)}
+function makeStars(){for(let i=0;i<22;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','·','♡'][i%3];s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*7)+'s';s.style.fontSize=(10+Math.random()*15)+'px';document.body.appendChild(s)}}
+let audioCtx=null,oscillators=[],musicOn=false,timer=null;
+function toggleMusic(){if(musicOn){stopMusic();return}try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();musicOn=true;document.getElementById('musicBtn').textContent='♫ Pause music';let step=0;const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];timer=setInterval(()=>{if(!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=notes[step++%notes.length];g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+1.4);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+1.45)},650)}catch(e){document.getElementById('musicBtn').textContent='Music unavailable'}}
+function stopMusic(){musicOn=false;clearInterval(timer);if(audioCtx){audioCtx.close();audioCtx=null}document.getElementById('musicBtn').textContent='♫ Play soft music'}
+</script>
+</body>
+</html>
